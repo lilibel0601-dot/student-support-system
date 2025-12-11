@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Buddy Match & Resource Hub</title>
+    <style>
+        /* --- 🎨 2. CSS Styles (Enhanced) --- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 900px; /* Increased width for more content */
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        /* Form/Select styles */
+        label, button {
+            display: block;
+            margin-top: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        /* Button styles */
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Buddy Card styles */
+        .buddy-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .buddy-card h3 {
+            margin: 0 0 5px 0;
+            color: #007bff;
+        }
+
+        .contact-btn {
+            background-color: #007bff;
+            margin: 0;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Resource Grid styles */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 15px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .resource-card h4 {
+            color: #d85025;
+            margin-top: 0;
+        }
+
+        .resource-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .resource-card li a {
+            color: #007bff;
+            text-decoration: none;
+            padding: 5px 0;
+            display: block;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .resource-card li a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        /* Dashboard Mockup styles */
+        .dashboard-mock {
+            background-color: #f0f0ff; /* Light blue background */
+            border: 2px dashed #007bff;
+            padding: 30px;
+            text-align: center;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Peer Buddy Matcher & Resource Hub 📚</h1>
+        <p>Your Next-Generation Student Support System</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <h2>1. Find an Academic Buddy</h2>
+            <p>Get personalized, immediate help from senior students who excelled in the exact course you need.</p>
+            <label for="course-select">Select the Course You Need Help With:</label>
+            <select id="course-select">
+                <option value="">-- Select Course --</option>
+                <option value="Data Structures">Data Structures</option>
+                <option value="Calculus I">Calculus I</option>
+                <option value="Python Programming">Python Programming</option>
+                <option value="Engineering Physics">Engineering Physics</option>
+            </select>
+            <button onclick="findBuddies()">Search for Buddies</button>
+        </section>
+
+        <section class="results-section">
+            <h2>2. Matching Buddies</h2>
+            <div id="buddy-results" class="buddy-list">
+                <p>Select a course above and click 'Search for Buddies'.</p>
+            </div>
+        </section>
+
+        <section class="resource-hub">
+            <h2>3. Curated Academic & Campus Resources</h2>
+            <p>Quick access to the most vital links, saving you time searching through university portals.</p>
+            <div class="resource-grid">
+                
+                <div class="resource-card">
+                    <h4>📝 Academic Essentials</h4>
+                    <ul>
+                        <li><a href="#">CSE Department Syllabus (Current Year)</a></li>
+                        <li><a href="#">Official Academic Calendar</a></li>
+                        <li><a href="#">Past Exam Papers Archive (Mock)</a></li>
+                        <li><a href="#">Lab Manuals Download</a></li>
+                    </ul>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🛠️ Software & Tools</h4>
+                    <ul>
+                        <li><a href="#">VS Code Download Link</a></li>
+                        <li><a href="#">Python Interpreter Setup Guide</a></li>
+                        <li><a href="#">Git/GitHub Tutorial for Beginners</a></li>
+                        <li><a href="#">Cloud Computing Login Portal (Mock)</a></li>
+                    </ul>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🏛️ Campus & Support</h4>
+                    <ul>
+                        <li><a href="#">Student Council Contact Info</a></li>
+                        <li><a href="#">Library Online Portal</a></li>
+                        <li><a href="#">IT Help Desk Request Form</a></li>
+                        <li><a href="#">Mental Health Support Services</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="dashboard-mock">
+            <h2>4. Buddy/Admin Dashboard (Future Scope)</h2>
+            <p>This area demonstrates potential features like:</p>
+            <ul>
+                <li>📊 Buddy Rating/Feedback System</li>
+                <li>📝 Tutor Session Logging</li>
+                <li>📈 Academic Performance Analytics for Admin Use</li>
+            </ul>
+            <p>For this hackathon, this section is a placeholder to show future potential.</p>
+        </section>
+        
+    </main>
+
+    <script>
+        // --- 💻 3. JavaScript Logic (Unchanged from previous response) ---
+        
+        // Mock Data Array - Simulates a database of tutors
+        const buddies = [
+            { name: "Aisha S.", year: 3, expertise: ["Data Structures", "Python Programming"], email: "aisha.s@mock.edu" },
+            { name: "Ravi K.", year: 2, expertise: ["Calculus I", "Engineering Physics"], email: "ravi.k@mock.edu" },
+            { name: "Priya M.", year: 4, expertise: ["Data Structures", "Python Programming", "Calculus I"], email: "priya.m@mock.edu" },
+            { name: "Zack W.", year: 2, expertise: ["Engineering Physics"], email: "zack.w@mock.edu" },
+            { name: "Tina P.", year: 3, expertise: ["Python Programming"], email: "tina.p@mock.edu" }
+        ];
+
+        // Function to handle the matching logic
+        function findBuddies() {
+            const courseSelect = document.getElementById('course-select');
+            const selectedCourse = courseSelect.value;
+            const resultsContainer = document.getElementById('buddy-results');
+
+            // Clear previous results
+            resultsContainer.innerHTML = '';
+
+            if (!selectedCourse) {
+                resultsContainer.innerHTML = '<p>Please select a valid course to start the search.</p>';
+                return;
+            }
+
+            // --- Core Matching Logic (Filter) ---
+            const matchedBuddies = buddies.filter(buddy => 
+                buddy.expertise.includes(selectedCourse)
+            );
+            // ------------------------------------
+
+            if (matchedBuddies.length === 0) {
+                resultsContainer.innerHTML = `<p>No buddies found for <strong>${selectedCourse}</strong> at this time. Try again later!</p>`;
+            } else {
+                matchedBuddies.forEach(buddy => {
+                    // Create a visually appealing card for each buddy
+                    const buddyCard = document.createElement('div');
+                    buddyCard.className = 'buddy-card';
+                    
+                    // Buddy details on the left
+                    const buddyInfo = `
+                        <div>
+                            <h3>${buddy.name} (Year ${buddy.year})</h3>
+                            <p>Expertise: ${buddy.expertise.join(', ')}</p>
+                        </div>
+                    `;
+                    buddyCard.innerHTML = buddyInfo;
+
+                    // Contact button on the right
+                    const contactButton = document.createElement('button');
+                    contactButton.className = 'contact-btn';
+                    contactButton.textContent = 'Contact Buddy';
+                    
+                    // Simple alert action for the demo
+                    contactButton.onclick = () => {
+                        alert(`Contact request simulated! An email has been 'sent' to ${buddy.name} (${buddy.email}).`);
+                    };
+
+                    buddyCard.appendChild(contactButton);
+                    resultsContainer.appendChild(buddyCard);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
